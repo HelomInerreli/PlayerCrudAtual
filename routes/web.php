@@ -21,13 +21,16 @@ Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
 
-// Route::get('/players', 'PlayerController@index');
-// Route::get('/players/create', 'PlayerController@create');
-// Route::post('/players', 'PlayerController@store');
-// Route::get('/players/{player}', 'PlayerController@show');
-// Route::get('/players/{player}/edit', 'PlayerController@edit');
-// Route::put('/players/{player}', 'PlayerController@update');
-// Route::delete('/players/{player}', 'PlayerController@destroy');
-Route::get('players/export', 'PlayerController@export')->name('players.export');
-Route::post('players/import', 'PlayerController@import')->name('players.import');
-Route::resource('players', 'PlayerController');
+Route::get('/players', 'PlayerController@index')->name('players.index');
+Route::group(['middleware' => 'auth'], function () {
+    Route::get('players/export', 'PlayerController@export')->name('players.export');
+    Route::post('players/import', 'PlayerController@import')->name('players.import');
+    Route::get('/players/create', 'PlayerController@create')->name('players.create');
+    Route::post('/players', 'PlayerController@store')->name('players.store');
+    Route::get('/players/{player}/edit', 'PlayerController@edit')->name('players.edit');
+    Route::put('/players/{player}', 'PlayerController@update')->name('players.update');
+    Route::delete('/players/{player}', 'PlayerController@destroy')->name('players.destroy');
+});
+
+Route::get('/players/{player}', 'PlayerController@show')->name('players.show');
+// Route::resource('players', 'PlayerController');

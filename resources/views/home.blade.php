@@ -15,6 +15,9 @@
                     @endif
 
                     {{ __('You are logged in!') }}
+                    <br>
+                    <br>
+                    <p>Go to <a href="{{ route('players.index') }}">Players List</a></p>
                 </div>
             </div>
         </div>

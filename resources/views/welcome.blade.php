@@ -69,8 +69,10 @@
                 <div class="top-right links">
                     @auth
                         <a href="{{ url('/home') }}">Home</a>
+                        <a href="{{ route('players.index') }}">Players</a>
                     @else
                         <a href="{{ route('login') }}">Login</a>
+                        <a href="{{ route('players.index') }}">Players</a>
 
                         @if (Route::has('register'))
                             <a href="{{ route('register') }}">Register</a>

@@ -1,13 +1,15 @@
  <h1>Players List</h1>
-    <a href="{{ url('players/create') }}" type="button" class="btn btn-primary mb-3">Create New Player</a>
-    <a href="{{ url('players/export') }}" type="button" class="btn btn-success mb-3">Export to Excel</a>
-    <div class="card">
-        <form action="{{ url('players/import') }}" method="POST" enctype="multipart/form-data" class="card-body">
-            @csrf
-            <input type="file" name="file" required>
-            <button type="submit" class="btn btn-warning mb-3">Import from Excel</button>
-        </form>
-    </div>
+    @if (!auth::guest())
+        <a href="{{ url('players/create') }}" type="button" class="btn btn-primary mb-3">Create New Player</a>
+        <a href="{{ url('players/export') }}" type="button" class="btn btn-success mb-3">Export to Excel</a>
+        <div class="card">
+            <form action="{{ url('players/import') }}" method="POST" enctype="multipart/form-data" class="card-body">
+                @csrf
+                <input type="file" name="file" required>
+                <button type="submit" class="btn btn-warning mb-3">Import from Excel</button>
+            </form>
+        </div>
+    @endif
 
     @if (session('status'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -44,12 +46,14 @@
             </td>
             <td>
                 <a href="{{ url('players/' . $player->id) }}" type="button" class="btn btn-success">Show</a>
-                <a href="{{ url('players/edit/' . $player->id) }}" type="button" class="btn btn-primary">Edit</a>
-                <form action="{{ route('players.destroy', $player->id) }}" method="POST" style="display:inline;">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-danger" onclick="return confirm('Sure to delete?')">Delete</button>
-                </form>
+                @auth
+                    <a href="{{ url('players/edit/' . $player->id) }}" type="button" class="btn btn-primary">Edit</a>
+                    <form action="{{ route('players.destroy', $player->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Sure to delete?')">Delete</button>
+                    </form>
+                @endauth
             </td>
         </tbody>
         @endforeach
