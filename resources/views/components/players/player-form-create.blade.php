@@ -1,5 +1,5 @@
 <h2>Create Player</h2>
-<form method="POST" action="{{ url('players') }}">
+<form method="POST" action="{{ url('players') }}" enctype="multipart/form-data">
     @csrf
     <div class="form-group mb-3 mt-3">
         <label for="name">Name</label>
@@ -16,6 +16,25 @@
         <small id="nameHelp" class="form-text text-muted">We'll never share your name with anyone else.</small>
 
         @error('name')
+        <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+        @enderror
+    </div>
+        <div class="form-group mb-3 mt-3">
+        <label for="image">Image</label>
+        <input 
+        type="file" 
+        id="image" 
+        name="image"
+        class="form-control" 
+        @error('image') is-invalid @enderror
+        value="{{ old('image') }}"
+        required
+        aria-describedby="imageHelp">
+        <small id="imageHelp" class="form-text text-muted">Upload an image for the player.</small>
+
+        @error('image')
         <span class="invalid-feedback" role="alert">
             <strong>{{ $message }}</strong>
         </span>

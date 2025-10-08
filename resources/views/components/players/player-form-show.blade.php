@@ -20,6 +20,26 @@
     </span>
     @enderror
 </div>
+<div class="form-group mb-3 mt-3">
+        <label for="image">Image</label>
+        <input 
+        type="file" 
+        id="image" 
+        name="image"
+        class="form-control" 
+        @error('image') is-invalid @enderror
+        value="{{ $player->image }}"
+        required
+        aria-describedby="imageHelp">
+        <small id="imageHelp" class="form-text text-muted">Upload an image for the player.</small>
+
+        @error('image')
+        <span class="invalid-feedback" role="alert">
+            <strong>{{ $message }}</strong>
+        </span>
+        @enderror
+    </div>
+
     <div class="form-group mb-3 mt-3">
     <label for="address">Address</label>
     <input 

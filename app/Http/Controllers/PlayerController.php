@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Exports\PlayersExport;
 use App\Imports\PlayersImport;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Storage;
 
 class PlayerController extends Controller
 {
@@ -87,7 +88,9 @@ public function import()
             'name' => 'required',
             'address' => 'nullable',
             'description' => 'nullable',
-            'retired' => 'boolean'
+            'retired' => 'boolean',
+            'image' => 'required',
+            // 'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
         // Player::create(
         //     [
@@ -99,6 +102,14 @@ public function import()
         $player->address = $request->address;
         $player->description = $request->description;
         $player->retired = $request->retired ? 1 : 0;
+        $player->save();
+
+        if ($request->file('image')) {
+            $imagePath = $request->file('image');
+            $imageName = $player->id . '_' .time().'_'.$imagePath->getClientOriginalName();
+            $path = $request->file('image')->storeAs('images/players/'.$player->id, $imageName, 'public');
+            $player->image = $path;
+        }
         $player->save();
 
         return redirect('players')->with('status', 'Item created successfully! User ID: '.$player->id);
@@ -146,6 +157,7 @@ public function import()
      */
     public function destroy(Player $player)
     {
+        Storage::delete('public/'.$player->image);
         Player::destroy($player->id);
         return redirect('players')->with('status', 'Item deleted successfully! User ID: '.$player->id);
     }
